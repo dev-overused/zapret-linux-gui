@@ -1,0 +1,13 @@
+[package]
+name = "zapret-linux-gui"
+version = "1.0.0"
+edition = "2021"
+description = "GUI-адаптер zapret для обхода замедления YouTube на Linux"
+repository = "https://github.com/dev-overused/zapret-linux-gui"
+
+[[bin]]
+name = "zapret-gui"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.38"

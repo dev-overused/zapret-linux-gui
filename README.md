@@ -1,10 +1,14 @@
 <div align="center">
 
-# 🎧 Zapret Discord YouTube Linux 📺
+# 🎧 Zapret Discord YouTube Linux — GUI 📺
 
-### Plug-And-Play адаптер для обхода замедления YouTube на Linux
+### Plug-And-Play адаптер для обхода замедления YouTube на Linux с графическим интерфейсом на Rust
 
+Проект — Rust/GUI-переосмысление [zapret-discord-youtube-linux](https://github.com/Sergeydigl3/zapret-discord-youtube-linux) от **[Sergeydigl3](https://github.com/Sergeydigl3)**.
 На базе стратегий [Flowseal](https://github.com/Flowseal/zapret-discord-youtube) и [zapret](https://github.com/bol-van/zapret) от bol-van
+
+> **Автор оригинального проекта и стратегий адаптера:** [Sergeydigl3](https://github.com/Sergeydigl3)
+> Если проект оказался полезен — поставьте звезду [оригинальному репозиторию](https://github.com/Sergeydigl3/zapret-discord-youtube-linux).
 
 **Проверено на:**
 Ubuntu 24.04 • Debian 12 • Arch Linux • Gentoo Linux
@@ -14,8 +18,8 @@ Ubuntu 24.04 • Debian 12 • Arch Linux • Gentoo Linux
 
 [![Boosty](https://img.shields.io/badge/Boosty-Сказать_спасибо-FF6154?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDI0QzE4LjYyNzQgMjQgMjQgMTguNjI3NCAyNCAxMkMyNCA1LjM3MjU4IDE4LjYyNzQgMCAxMiAwQzUuMzcyNTggMCAwIDUuMzcyNTggMCAxMkMwIDE4LjYyNzQgNS4zNzI1OCAyNCAxMiAyNFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=&logoColor=white)](https://boosty.to/sergeydigl3/about)
 
-[![GitHub stars](https://img.shields.io/github/stars/Sergeydigl3/zapret-discord-youtube-linux?style=social)](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Sergeydigl3/zapret-discord-youtube-linux?style=social)](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/dev-overused/zapret-linux-gui?style=social)](https://github.com/dev-overused/zapret-linux-gui/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/dev-overused/zapret-linux-gui?style=social)](https://github.com/dev-overused/zapret-linux-gui/network/members)
 
 </div>
 
@@ -31,8 +35,8 @@ Ubuntu 24.04 • Debian 12 • Arch Linux • Gentoo Linux
 ## Быстрый старт
 
 ```bash
-git clone https://github.com/Sergeydigl3/zapret-discord-youtube-linux.git
-cd zapret-discord-youtube-linux
+git clone https://github.com/dev-overused/zapret-linux-gui.git
+cd zapret-linux-gui
 
 ./service.sh download-deps --default
 ./service.sh
@@ -43,6 +47,21 @@ cd zapret-discord-youtube-linux
 > 💡 **Работа без пароля:** `./service.sh setup-permissions` — настроит NOPASSWD для nft/nfqws
 
 > 💡 Что-то не работает? Сначала прочитайте раздел [Поддержка и помощь](#поддержка-и-помощь)
+
+---
+
+## GUI на Rust
+
+```bash
+cargo build --release
+./target/release/zapret-gui
+```
+
+Окно позволяет выбрать интерфейс, стратегию, GameFilter, запустить/остановить zapret и посмотреть журнал. Настройки сохраняются в `conf.env`. Кнопка «Подобрать стратегию» перебирает стратегии, проверяет YouTube и оставляет первую рабочую.
+
+Для запуска и остановки нужны права root: введите пароль администратора в поле «Пароль root» — GUI передаёт его `sudo` через stdin (в `conf.env` пароль не записывается). Если `sudo` нет, используются `pkexec`/`doas`.
+
+GUI работает только с nftables. Скачивание зависимостей, системный сервис и автоподбор стратегий остаются в shell-скриптах: `./service.sh`, `./auto_tune*.sh`.
 
 ---
 
@@ -63,7 +82,7 @@ cd zapret-discord-youtube-linux
 - Напрямую: `./service.sh download-deps -z v72.9 -s main`
 - В коде: отредактируйте константы в `src/lib/constants.sh`
 
-Если текущая версия не работает, попробуйте [стабильные релизы](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/releases).
+Если текущая версия не работает, попробуйте [стабильные релизы](https://github.com/dev-overused/zapret-linux-gui/releases).
 
 **Сторонние проекты:**
 - [Версия от Snowy-Fluffy](https://github.com/Snowy-Fluffy/zapret.installer)
@@ -336,17 +355,26 @@ dinitctl log zapret_discord_youtube
 
 ### Когда создавать Issue/Discussion у меня
 
-**Когда писать в [Issues](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/issues):**
+**Когда писать в [Issues](https://github.com/dev-overused/zapret-linux-gui/issues):**
 - Ошибки в работе **скрипта адаптера**
 - Вопросы по работе **скрипта адаптера**
 - Предложение добавить стратегию в custom-strategies
 
-**Когда писать в [Discussions](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/discussions):**
+**Когда писать в [Discussions](https://github.com/dev-overused/zapret-linux-gui/discussions):**
 - Не работает YouTube или другой сайт (после проверки репозитория Flowseal)
 - Поиск рабочих стратегий
 - Обмен опытом
 
 **Pull Request приветствуются** (например, поддержка iptables)
+
+---
+
+## Авторы и благодарности
+
+- **Sergeydigl3** — автор оригинального проекта [zapret-discord-youtube-linux](https://github.com/Sergeydigl3/zapret-discord-youtube-linux), стратегий адаптера и всей логики работы с zapret: https://github.com/Sergeydigl3
+- **Flowseal** — [стратегии zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube)
+- **bol-van** — [zapret](https://github.com/bol-van/zapret)
+- Rust/GUI-версия — [dev-overused](https://github.com/dev-overused)
 
 ---
 
@@ -356,11 +384,11 @@ dinitctl log zapret_discord_youtube
 
 **Спасибо всем, кто улучшает проект!** 🎉
 
-<a href="https://github.com/Sergeydigl3/zapret-discord-youtube-linux/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Sergeydigl3/zapret-discord-youtube-linux" alt="Contributors" />
+<a href="https://github.com/dev-overused/zapret-linux-gui/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=dev-overused/zapret-linux-gui" alt="Contributors" />
 </a>
 
-Хотите видеть здесь свое имя? Сделайте [Pull Request](https://github.com/Sergeydigl3/zapret-discord-youtube-linux/pulls)!
+Хотите видеть здесь свое имя? Сделайте [Pull Request](https://github.com/dev-overused/zapret-linux-gui/pulls)!
 
 </div>
 
@@ -368,6 +396,6 @@ dinitctl log zapret_discord_youtube
 
 <div align="center">
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Sergeydigl3/zapret-discord-youtube-linux&type=Date)](https://star-history.com/#Sergeydigl3/zapret-discord-youtube-linux&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=dev-overused/zapret-linux-gui&type=Date)](https://star-history.com/#dev-overused/zapret-linux-gui&Date)
 
 </div>
